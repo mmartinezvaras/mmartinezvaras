@@ -1,0 +1,66 @@
+name: Mantener despiertas las demos de Streamlit
+
+# Streamlit Community Cloud duerme las apps gratuitas cuando nadie las visita.
+# Este workflow abre cada demo con un navegador real cada 6 horas y, si está
+# dormida, pulsa el botón "Yes, get this app back up!" para despertarla.
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  despertar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar Playwright
+        run: |
+          npm init -y > /dev/null
+          npm install playwright@1
+          npx playwright install --with-deps chromium
+
+      - name: Visitar las demos
+        run: |
+          cat > despertar.js <<'EOF'
+          const { chromium } = require('playwright');
+
+          const apps = [
+            'https://fraude-lakehouse-marcos.streamlit.app/',
+            'https://scoring-credito-marcos.streamlit.app/',
+            'https://estatuto-rag.streamlit.app/',
+          ];
+
+          (async () => {
+            const browser = await chromium.launch();
+            let fallos = 0;
+            for (const url of apps) {
+              const page = await browser.newPage();
+              try {
+                await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+                const boton = page.getByRole('button', { name: /get this app back up/i });
+                const dormida = await boton.isVisible({ timeout: 15000 }).catch(() => false);
+                if (dormida) {
+                  await boton.click();
+                  console.log(`Estaba dormida, despertando: ${url}`);
+                  await page.waitForTimeout(90000);
+                } else {
+                  console.log(`Ya estaba despierta: ${url}`);
+                  await page.waitForTimeout(20000);
+                }
+              } catch (e) {
+                fallos++;
+                console.log(`Error con ${url}: ${e.message}`);
+              } finally {
+                await page.close();
+              }
+            }
+            await browser.close();
+            process.exit(fallos ? 1 : 0);
+          })();
+          EOF
+          node despertar.js
