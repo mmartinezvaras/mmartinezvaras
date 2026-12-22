@@ -7,11 +7,11 @@
 
 ### Junior Data Engineer | Python, SQL, PySpark | Data and AI for banking
 
-I build data pipelines and explainable AI on banking problems: card fraud, credit risk and payments. Currently doing a **Master's in Big Data and AI at U-tad**, after a 4-month development internship at **Minsait (Indra Group)**.
+I build data pipelines and explainable AI on banking problems: card fraud, credit risk and payments. Currently doing a **vocational Master's (Máster de FP) in Big Data and AI at U-tad**, after a 4-month full-stack development internship at **Minsait (Indra Group)**.
 
 **Available immediately for an internship or a junior role, full-time.** Madrid, Spain. English C2.
 
-[**Portfolio**](https://mmartinezvaras.github.io/inicio/) · [**CV (PDF)**](https://mmartinezvaras.github.io/Marcos_Maria_Martinez_Varas_BigData_IA_EN.pdf) · [**LinkedIn**](https://www.linkedin.com/in/marcos-mar%C3%ADa-mart%C3%ADnez-varas-b5156b3a3/) · [**Email**](mailto:mmartinezvaras@icloud.com)
+[**Portfolio**](https://mmartinezvaras.github.io/inicio/) · [**CV (PDF)**](https://mmartinezvaras.github.io/Marcos_Maria_Martinez_Varas_BigData_IA_EN.pdf) · [**LinkedIn**](https://www.linkedin.com/in/marcosmartinezvaras/) · [**Email**](mailto:mmartinezvaras@icloud.com)
 
 ## Projects
 
@@ -51,9 +51,9 @@ LangChain, ChromaDB, BM25, Gemini, Ollama · [Live demo](https://estatuto-rag.st
 
 ## Experience and education
 
-- **Minsait (Indra Group)**, software development intern, Mar 2026 - Jun 2026. Front-end with Angular, Tailwind CSS and JavaScript, and back-end tasks with Java and Spring Boot.
-- **Master's in Big Data, Applied AI and Generative AI**, U-tad, 2026 - 2027 (in progress)
-- **Higher Technician in Multiplatform Application Development (DAM)**, IES Gonzalo Chacón, 2024 - 2026
+- **Minsait (Indra Group)**, full-stack developer (internship), Mar 2026 - Jun 2026. Helped build a web application to manage and generate credentials, with REST APIs in Java and Spring Boot and an Angular front-end.
+- **Vocational Master's (Máster de FP) in Big Data, Applied AI and Generative AI**, U-tad, Sep 2026 - Jun 2027 (in progress)
+- **Higher Technician in Multiplatform Application Development (DAM)**, IES Gonzalo Chacón, Sep 2024 - Jun 2026
 
 ## Certifications and learning
 
